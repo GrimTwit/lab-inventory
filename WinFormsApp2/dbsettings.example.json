@@ -1,0 +1,7 @@
+{
+  "Server": "localhost",
+  "Port": 3306,
+  "Database": "lab_inventory",
+  "User": "lab_app",
+  "Password": "CHANGE_ME"
+}

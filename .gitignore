@@ -1,0 +1,16 @@
+# --- Secrets: never upload these ---
+dbsettings.json
+admin_login.txt
+
+# --- Visual Studio / build output ---
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.log
+
+# --- OS files ---
+Thumbs.db
+.DS_Store
