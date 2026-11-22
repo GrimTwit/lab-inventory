@@ -238,8 +238,8 @@ namespace WinFormsApp2
             //
             this.ctlClose.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.ctlClose.FillColor = System.Drawing.Color.Transparent;
-            this.ctlClose.HoverState.FillColor = System.Drawing.Color.FromArgb(232, 17, 35);
-            this.ctlClose.HoverState.IconColor = System.Drawing.Color.White;
+            this.ctlClose.HoverState.FillColor = System.Drawing.Color.Transparent;
+            this.ctlClose.HoverState.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlClose.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlClose.Location = new System.Drawing.Point(1081, 9);
             this.ctlClose.Name = "ctlClose";
@@ -251,7 +251,7 @@ namespace WinFormsApp2
             this.ctlMin.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.ctlMin.ControlBoxType = Guna.UI2.WinForms.Enums.ControlBoxType.MinimizeBox;
             this.ctlMin.FillColor = System.Drawing.Color.Transparent;
-            this.ctlMin.HoverState.FillColor = System.Drawing.Color.FromArgb(220, 252, 231);
+            this.ctlMin.HoverState.FillColor = System.Drawing.Color.Transparent;
             this.ctlMin.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlMin.Location = new System.Drawing.Point(1044, 9);
             this.ctlMin.Name = "ctlMin";
@@ -415,7 +415,7 @@ namespace WinFormsApp2
             this.btnIssue.FillColor = System.Drawing.Color.FromArgb(21, 128, 61);
             this.btnIssue.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.btnIssue.ForeColor = System.Drawing.Color.White;
-            this.btnIssue.HoverState.FillColor = System.Drawing.Color.FromArgb(22, 163, 74);
+            this.btnIssue.HoverState.FillColor = System.Drawing.Color.FromArgb(21, 128, 61);
             this.btnIssue.Location = new System.Drawing.Point(16, 314);
             this.btnIssue.Name = "btnIssue";
             this.btnIssue.Size = new System.Drawing.Size(378, 42);
@@ -551,7 +551,7 @@ namespace WinFormsApp2
             this.btnReturn.FillColor = System.Drawing.Color.FromArgb(21, 128, 61);
             this.btnReturn.Font = new System.Drawing.Font("Segoe UI", 11F, System.Drawing.FontStyle.Bold);
             this.btnReturn.ForeColor = System.Drawing.Color.White;
-            this.btnReturn.HoverState.FillColor = System.Drawing.Color.FromArgb(22, 163, 74);
+            this.btnReturn.HoverState.FillColor = System.Drawing.Color.FromArgb(21, 128, 61);
             this.btnReturn.Location = new System.Drawing.Point(16, 314);
             this.btnReturn.Name = "btnReturn";
             this.btnReturn.Size = new System.Drawing.Size(378, 42);

@@ -31,9 +31,17 @@ Data is stored in MySQL/MariaDB (XAMPP).
 ## First login
 
 The script does not create any users (no passwords are stored in this repository).
-Add the first Admin yourself: generate a password hash and insert a row into the `users` table.
+Add the first Admin yourself: generate a password hash and insert a row into the `users` table
+(set `role = 'Admin'`, `is_active = 1` and `approved_at = NOW()`).
 Passwords use PBKDF2-SHA256 in the format `PBKDF2-SHA256$iterations$salt$hash`
 (see `WinFormsApp2/Security.cs`).
+
+## Accounts
+
+- There is no self-service sign-up: accounts are created by whoever manages the database.
+- Admins get a **Users** screen to disable or re-enable accounts, change roles, and set a new password.
+  The last active Admin can't be disabled or demoted.
+- Staff accounts can't delete records, open the Users screen, or view the audit log.
 
 ## Run
 

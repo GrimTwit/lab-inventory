@@ -237,8 +237,8 @@ namespace WinFormsApp2
             //
             this.ctlClose.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.ctlClose.FillColor = System.Drawing.Color.Transparent;
-            this.ctlClose.HoverState.FillColor = System.Drawing.Color.FromArgb(232, 17, 35);
-            this.ctlClose.HoverState.IconColor = System.Drawing.Color.White;
+            this.ctlClose.HoverState.FillColor = System.Drawing.Color.Transparent;
+            this.ctlClose.HoverState.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlClose.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlClose.Location = new System.Drawing.Point(1081, 9);
             this.ctlClose.Name = "ctlClose";
@@ -250,7 +250,7 @@ namespace WinFormsApp2
             this.ctlMin.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.ctlMin.ControlBoxType = Guna.UI2.WinForms.Enums.ControlBoxType.MinimizeBox;
             this.ctlMin.FillColor = System.Drawing.Color.Transparent;
-            this.ctlMin.HoverState.FillColor = System.Drawing.Color.FromArgb(220, 252, 231);
+            this.ctlMin.HoverState.FillColor = System.Drawing.Color.Transparent;
             this.ctlMin.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlMin.Location = new System.Drawing.Point(1044, 9);
             this.ctlMin.Name = "ctlMin";
@@ -605,7 +605,7 @@ namespace WinFormsApp2
             this.btnAdd.FillColor = System.Drawing.Color.FromArgb(21, 128, 61);
             this.btnAdd.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             this.btnAdd.ForeColor = System.Drawing.Color.White;
-            this.btnAdd.HoverState.FillColor = System.Drawing.Color.FromArgb(22, 163, 74);
+            this.btnAdd.HoverState.FillColor = System.Drawing.Color.FromArgb(21, 128, 61);
             this.btnAdd.Location = new System.Drawing.Point(16, 450);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(119, 40);
@@ -621,7 +621,7 @@ namespace WinFormsApp2
             this.btnUpdate.FillColor = System.Drawing.Color.White;
             this.btnUpdate.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             this.btnUpdate.ForeColor = System.Drawing.Color.FromArgb(21, 128, 61);
-            this.btnUpdate.HoverState.FillColor = System.Drawing.Color.FromArgb(240, 253, 244);
+            this.btnUpdate.HoverState.FillColor = System.Drawing.Color.White;
             this.btnUpdate.Location = new System.Drawing.Point(146, 450);
             this.btnUpdate.Name = "btnUpdate";
             this.btnUpdate.Size = new System.Drawing.Size(119, 40);
@@ -637,7 +637,7 @@ namespace WinFormsApp2
             this.btnDelete.FillColor = System.Drawing.Color.White;
             this.btnDelete.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             this.btnDelete.ForeColor = System.Drawing.Color.FromArgb(220, 38, 38);
-            this.btnDelete.HoverState.FillColor = System.Drawing.Color.FromArgb(254, 242, 242);
+            this.btnDelete.HoverState.FillColor = System.Drawing.Color.White;
             this.btnDelete.Location = new System.Drawing.Point(16, 498);
             this.btnDelete.Name = "btnDelete";
             this.btnDelete.Size = new System.Drawing.Size(119, 40);
@@ -653,7 +653,7 @@ namespace WinFormsApp2
             this.btnClear.FillColor = System.Drawing.Color.White;
             this.btnClear.Font = new System.Drawing.Font("Segoe UI", 10.5F);
             this.btnClear.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
-            this.btnClear.HoverState.FillColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnClear.HoverState.FillColor = System.Drawing.Color.White;
             this.btnClear.Location = new System.Drawing.Point(146, 498);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(119, 40);

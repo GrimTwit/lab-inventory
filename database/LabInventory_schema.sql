@@ -9,7 +9,10 @@ CREATE TABLE users (
     full_name     VARCHAR(100) NOT NULL,
     role          ENUM('Admin','Staff') NOT NULL DEFAULT 'Staff',
     is_active     TINYINT(1)   NOT NULL DEFAULT 1,
-    created_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP
+    approved_at   DATETIME     NULL,                  -- when an Admin approved the account
+    approved_by   INT          NULL,
+    created_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (approved_by) REFERENCES users(id)
 );
 
 CREATE TABLE categories (            -- e.g. Microscope, Balance, Glassware, Centrifuge

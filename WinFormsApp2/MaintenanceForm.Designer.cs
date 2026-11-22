@@ -237,8 +237,8 @@ namespace WinFormsApp2
             //
             this.ctlClose.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.ctlClose.FillColor = System.Drawing.Color.Transparent;
-            this.ctlClose.HoverState.FillColor = System.Drawing.Color.FromArgb(232, 17, 35);
-            this.ctlClose.HoverState.IconColor = System.Drawing.Color.White;
+            this.ctlClose.HoverState.FillColor = System.Drawing.Color.Transparent;
+            this.ctlClose.HoverState.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlClose.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlClose.Location = new System.Drawing.Point(1081, 9);
             this.ctlClose.Name = "ctlClose";
@@ -250,7 +250,7 @@ namespace WinFormsApp2
             this.ctlMin.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.ctlMin.ControlBoxType = Guna.UI2.WinForms.Enums.ControlBoxType.MinimizeBox;
             this.ctlMin.FillColor = System.Drawing.Color.Transparent;
-            this.ctlMin.HoverState.FillColor = System.Drawing.Color.FromArgb(220, 252, 231);
+            this.ctlMin.HoverState.FillColor = System.Drawing.Color.Transparent;
             this.ctlMin.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlMin.Location = new System.Drawing.Point(1044, 9);
             this.ctlMin.Name = "ctlMin";
@@ -628,7 +628,7 @@ namespace WinFormsApp2
             this.btnSave.FillColor = System.Drawing.Color.FromArgb(21, 128, 61);
             this.btnSave.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             this.btnSave.ForeColor = System.Drawing.Color.White;
-            this.btnSave.HoverState.FillColor = System.Drawing.Color.FromArgb(22, 163, 74);
+            this.btnSave.HoverState.FillColor = System.Drawing.Color.FromArgb(21, 128, 61);
             this.btnSave.Location = new System.Drawing.Point(16, 470);
             this.btnSave.Name = "btnSave";
             this.btnSave.Size = new System.Drawing.Size(119, 40);
@@ -644,7 +644,7 @@ namespace WinFormsApp2
             this.btnClear.FillColor = System.Drawing.Color.White;
             this.btnClear.Font = new System.Drawing.Font("Segoe UI", 10.5F);
             this.btnClear.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
-            this.btnClear.HoverState.FillColor = System.Drawing.Color.FromArgb(241, 245, 249);
+            this.btnClear.HoverState.FillColor = System.Drawing.Color.White;
             this.btnClear.Location = new System.Drawing.Point(146, 470);
             this.btnClear.Name = "btnClear";
             this.btnClear.Size = new System.Drawing.Size(119, 40);

@@ -235,8 +235,8 @@ namespace WinFormsApp2
             //
             this.ctlClose.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.ctlClose.FillColor = System.Drawing.Color.Transparent;
-            this.ctlClose.HoverState.FillColor = System.Drawing.Color.FromArgb(232, 17, 35);
-            this.ctlClose.HoverState.IconColor = System.Drawing.Color.White;
+            this.ctlClose.HoverState.FillColor = System.Drawing.Color.Transparent;
+            this.ctlClose.HoverState.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlClose.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlClose.Location = new System.Drawing.Point(1082, 9);
             this.ctlClose.Name = "ctlClose";
@@ -248,7 +248,7 @@ namespace WinFormsApp2
             this.ctlMin.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.ctlMin.ControlBoxType = Guna.UI2.WinForms.Enums.ControlBoxType.MinimizeBox;
             this.ctlMin.FillColor = System.Drawing.Color.Transparent;
-            this.ctlMin.HoverState.FillColor = System.Drawing.Color.FromArgb(220, 252, 231);
+            this.ctlMin.HoverState.FillColor = System.Drawing.Color.Transparent;
             this.ctlMin.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlMin.Location = new System.Drawing.Point(1044, 9);
             this.ctlMin.Name = "ctlMin";

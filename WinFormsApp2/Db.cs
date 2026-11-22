@@ -110,8 +110,14 @@ namespace WinFormsApp2
         public static void Audit(string action, string entity, long? entityId, string details)
         {
             if (Session.UserId == 0) return;
+            AuditAs(Session.UserId, action, entity, entityId, details);
+        }
+
+        /// <summary>Records an action for a specific user (used when nobody is signed in yet, such as sign-up).</summary>
+        public static void AuditAs(long userId, string action, string entity, long? entityId, string details)
+        {
             Execute("INSERT INTO audit_log (user_id, action, entity, entity_id, details) VALUES (@u, @a, @e, @i, @d)",
-                ("@u", Session.UserId), ("@a", action), ("@e", entity), ("@i", entityId), ("@d", details));
+                ("@u", userId), ("@a", action), ("@e", entity), ("@i", entityId), ("@d", details));
         }
 
         /// <summary>Turns a database error into a message a person can act on.</summary>

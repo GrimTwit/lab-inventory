@@ -26,7 +26,7 @@ namespace WinFormsApp2
             try
             {
                 var users = Db.Query(
-                    "SELECT id, username, password_hash, full_name, role FROM users WHERE username = @u AND is_active = 1",
+                    "SELECT id, username, password_hash, full_name, role, is_active FROM users WHERE username = @u",
                     ("@u", username));
 
                 if (users.Rows.Count == 0 || !Security.Verify(password, users.Rows[0]["password_hash"].ToString()!))
@@ -38,6 +38,14 @@ namespace WinFormsApp2
                 }
 
                 var user = users.Rows[0];
+
+                // The password is right, so it's safe to say why the account can't be used.
+                if (Convert.ToInt32(user["is_active"]) == 0)
+                {
+                    lblError.Text = "This account is disabled. Ask an Admin.";
+                    return;
+                }
+
                 Session.SignIn(Convert.ToInt32(user["id"]), user["username"].ToString()!,
                     user["full_name"].ToString()!, user["role"].ToString()!);
                 Db.Audit("Login", "User", Session.UserId, "Signed in");

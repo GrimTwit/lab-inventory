@@ -228,8 +228,8 @@ namespace WinFormsApp2
             //
             this.ctlClose.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.ctlClose.FillColor = System.Drawing.Color.Transparent;
-            this.ctlClose.HoverState.FillColor = System.Drawing.Color.FromArgb(232, 17, 35);
-            this.ctlClose.HoverState.IconColor = System.Drawing.Color.White;
+            this.ctlClose.HoverState.FillColor = System.Drawing.Color.Transparent;
+            this.ctlClose.HoverState.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlClose.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlClose.Location = new System.Drawing.Point(1081, 9);
             this.ctlClose.Name = "ctlClose";
@@ -241,7 +241,7 @@ namespace WinFormsApp2
             this.ctlMin.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.ctlMin.ControlBoxType = Guna.UI2.WinForms.Enums.ControlBoxType.MinimizeBox;
             this.ctlMin.FillColor = System.Drawing.Color.Transparent;
-            this.ctlMin.HoverState.FillColor = System.Drawing.Color.FromArgb(220, 252, 231);
+            this.ctlMin.HoverState.FillColor = System.Drawing.Color.Transparent;
             this.ctlMin.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlMin.Location = new System.Drawing.Point(1044, 9);
             this.ctlMin.Name = "ctlMin";
@@ -349,7 +349,7 @@ namespace WinFormsApp2
             this.btnGenerate.FillColor = System.Drawing.Color.FromArgb(21, 128, 61);
             this.btnGenerate.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             this.btnGenerate.ForeColor = System.Drawing.Color.White;
-            this.btnGenerate.HoverState.FillColor = System.Drawing.Color.FromArgb(22, 163, 74);
+            this.btnGenerate.HoverState.FillColor = System.Drawing.Color.FromArgb(21, 128, 61);
             this.btnGenerate.Location = new System.Drawing.Point(930, 106);
             this.btnGenerate.Name = "btnGenerate";
             this.btnGenerate.Size = new System.Drawing.Size(166, 36);
@@ -468,7 +468,7 @@ namespace WinFormsApp2
             this.btnPrint.FillColor = System.Drawing.Color.White;
             this.btnPrint.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             this.btnPrint.ForeColor = System.Drawing.Color.FromArgb(21, 128, 61);
-            this.btnPrint.HoverState.FillColor = System.Drawing.Color.FromArgb(240, 253, 244);
+            this.btnPrint.HoverState.FillColor = System.Drawing.Color.White;
             this.btnPrint.Location = new System.Drawing.Point(475, 436);
             this.btnPrint.Name = "btnPrint";
             this.btnPrint.Size = new System.Drawing.Size(100, 38);
@@ -484,7 +484,7 @@ namespace WinFormsApp2
             this.btnExcel.FillColor = System.Drawing.Color.White;
             this.btnExcel.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             this.btnExcel.ForeColor = System.Drawing.Color.FromArgb(21, 128, 61);
-            this.btnExcel.HoverState.FillColor = System.Drawing.Color.FromArgb(240, 253, 244);
+            this.btnExcel.HoverState.FillColor = System.Drawing.Color.White;
             this.btnExcel.Location = new System.Drawing.Point(585, 436);
             this.btnExcel.Name = "btnExcel";
             this.btnExcel.Size = new System.Drawing.Size(120, 38);
@@ -500,7 +500,7 @@ namespace WinFormsApp2
             this.btnCsv.FillColor = System.Drawing.Color.White;
             this.btnCsv.Font = new System.Drawing.Font("Segoe UI", 10.5F, System.Drawing.FontStyle.Bold);
             this.btnCsv.ForeColor = System.Drawing.Color.FromArgb(21, 128, 61);
-            this.btnCsv.HoverState.FillColor = System.Drawing.Color.FromArgb(240, 253, 244);
+            this.btnCsv.HoverState.FillColor = System.Drawing.Color.White;
             this.btnCsv.Location = new System.Drawing.Point(715, 436);
             this.btnCsv.Name = "btnCsv";
             this.btnCsv.Size = new System.Drawing.Size(110, 38);

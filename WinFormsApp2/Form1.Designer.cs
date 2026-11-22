@@ -77,8 +77,8 @@ namespace WinFormsApp2
             //
             this.ctlClose.Anchor = System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right;
             this.ctlClose.FillColor = System.Drawing.Color.Transparent;
-            this.ctlClose.HoverState.FillColor = System.Drawing.Color.FromArgb(232, 17, 35);
-            this.ctlClose.HoverState.IconColor = System.Drawing.Color.White;
+            this.ctlClose.HoverState.FillColor = System.Drawing.Color.Transparent;
+            this.ctlClose.HoverState.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlClose.IconColor = System.Drawing.Color.FromArgb(100, 116, 139);
             this.ctlClose.Location = new System.Drawing.Point(950, 10);
             this.ctlClose.Name = "ctlClose";
@@ -167,7 +167,7 @@ namespace WinFormsApp2
             this.btnSignIn.FillColor = System.Drawing.Color.FromArgb(21, 128, 61);
             this.btnSignIn.Font = new System.Drawing.Font("Segoe UI", 14F, System.Drawing.FontStyle.Bold);
             this.btnSignIn.ForeColor = System.Drawing.Color.White;
-            this.btnSignIn.HoverState.FillColor = System.Drawing.Color.FromArgb(22, 163, 74);
+            this.btnSignIn.HoverState.FillColor = System.Drawing.Color.FromArgb(21, 128, 61);
             this.btnSignIn.Location = new System.Drawing.Point(500, 452);
             this.btnSignIn.Name = "btnSignIn";
             this.btnSignIn.Size = new System.Drawing.Size(440, 58);
@@ -182,7 +182,7 @@ namespace WinFormsApp2
             this.lblFooter.Location = new System.Drawing.Point(500, 545);
             this.lblFooter.Name = "lblFooter";
             this.lblFooter.Size = new System.Drawing.Size(440, 28);
-            this.lblFooter.Text = "Forgot your password? Ask an administrator.";
+            this.lblFooter.Text = "Forgot your password? Ask the system administrator.";
             //
             // Form1
             //
