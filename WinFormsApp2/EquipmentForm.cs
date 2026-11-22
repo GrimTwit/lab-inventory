@@ -31,6 +31,132 @@ namespace WinFormsApp2
             btnUpdate.Click += btnUpdate_Click;
             btnDelete.Click += btnDelete_Click;
             btnClear.Click += (s, e) => ClearForm();
+            btnImport.Click += (s, e) => ImportCsv();
+            btnTemplate.Click += (s, e) => SaveTemplate();
+        }
+
+        // ---------- CSV import ----------
+        private void SaveTemplate()
+        {
+            using var dialog = new SaveFileDialog
+            {
+                Title = "Save the equipment template",
+                Filter = "Excel template (*.xlsx)|*.xlsx|CSV template (*.csv)|*.csv",
+                FileName = "equipment_template.xlsx"
+            };
+            if (dialog.ShowDialog() != DialogResult.OK) return;
+
+            try
+            {
+                if (dialog.FileName.EndsWith(".csv", StringComparison.OrdinalIgnoreCase))
+                {
+                    File.WriteAllText(dialog.FileName, EquipmentImporter.TemplateText, new System.Text.UTF8Encoding(true));
+                    Ui.Info("CSV template saved. Replace the two example rows with your equipment.\r\n\r\n" +
+                            "Write purchase_date as yyyy-MM-dd (for example 2024-06-15). The Excel template (.xlsx) " +
+                            "is easier, because Excel itself only accepts real dates there.");
+                }
+                else
+                {
+                    // The category and location drop-downs list what is already in the system.
+                    var categories = Db.Query("SELECT name FROM categories ORDER BY name").Rows.Cast<DataRow>().Select(r => r[0].ToString()!);
+                    var locations = Db.Query("SELECT name FROM locations ORDER BY name").Rows.Cast<DataRow>().Select(r => r[0].ToString()!);
+                    EquipmentTemplate.Save(dialog.FileName, categories, locations);
+                    Ui.Info("Excel template saved.\r\n\r\n" +
+                            "Fill in the \"Equipment\" sheet (see \"How to use\" for the rules), save it, and use Import file " +
+                            "to import the .xlsx directly. Excel only accepts real dates in the purchase_date column.");
+                }
+            }
+            catch (IOException ex)
+            {
+                Ui.Error(ex.Message + "\r\n\r\nIf the file is open in Excel, close it and try again.", "Can't save the template");
+            }
+            catch (Exception ex)
+            {
+                Ui.Error(Db.Friendly(ex));
+            }
+        }
+
+        private void ImportCsv()
+        {
+            using var dialog = new OpenFileDialog
+            {
+                Title = "Choose the equipment file (Excel or CSV)",
+                Filter = "Excel or CSV (*.xlsx;*.csv)|*.xlsx;*.csv|Excel workbook (*.xlsx)|*.xlsx|CSV file (*.csv)|*.csv|All files (*.*)|*.*"
+            };
+            if (dialog.ShowDialog() != DialogResult.OK) return;
+
+            EquipmentImportPlan plan;
+            try
+            {
+                Cursor = Cursors.WaitCursor;
+                plan = EquipmentImporter.Parse(dialog.FileName);
+            }
+            catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException)
+            {
+                Ui.Error(ex.Message, "Can't read that file");
+                return;
+            }
+            catch (Exception ex)
+            {
+                Ui.Error(Db.Friendly(ex));
+                return;
+            }
+            finally
+            {
+                Cursor = Cursors.Default;
+            }
+
+            if (plan.TotalDataRows == 0)
+            {
+                Ui.Info("The file has a header row but no equipment rows.");
+                return;
+            }
+
+            var summary = new System.Text.StringBuilder();
+            summary.AppendLine($"File: {plan.FileName}");
+            summary.AppendLine($"{plan.Rows.Count:N0} of {plan.TotalDataRows:N0} rows are ready to import.");
+            if (plan.Problems.Count > 0)
+                summary.AppendLine($"{plan.Problems.Count:N0} rows will be skipped (listed below). Fix them in the file and import again.");
+            if (plan.NewCategories.Count > 0) summary.AppendLine("New categories: " + string.Join(", ", plan.NewCategories));
+            if (plan.NewLocations.Count > 0) summary.AppendLine("New locations: " + string.Join(", ", plan.NewLocations));
+            foreach (string note in plan.FileNotes) summary.AppendLine("Note: " + note);
+
+            const int maxShown = 200;
+            var details = new System.Text.StringBuilder();
+            if (plan.Problems.Count > 0)
+            {
+                // First say what kind of mistakes were found and how to fix each kind, then list the rows.
+                details.AppendLine("WHAT TO FIX");
+                var groups = plan.Problems.SelectMany(p => p.Fields).GroupBy(f => f).OrderByDescending(g => g.Count());
+                foreach (var group in groups)
+                    details.AppendLine($"- {EquipmentImporter.FieldLabel(group.Key)} ({group.Count():N0} row{(group.Count() == 1 ? "" : "s")}): {EquipmentImporter.FixTip(group.Key)}");
+                details.AppendLine();
+                details.AppendLine("ROWS THAT WILL BE SKIPPED");
+                foreach (var problem in plan.Problems.Take(maxShown))
+                    details.AppendLine($"Line {problem.Line}: {problem.Message}");
+                if (plan.Problems.Count > maxShown)
+                    details.AppendLine($"...and {plan.Problems.Count - maxShown:N0} more.");
+            }
+
+            if (!Dialogs.ConfirmImport(summary.ToString(), details.ToString(), plan.Rows.Count)) return;
+
+            try
+            {
+                Cursor = Cursors.WaitCursor;
+                int saved = EquipmentImporter.Execute(plan);
+                LoadLookups();
+                LoadGrid();
+                Ui.Info($"Imported {saved:N0} item{(saved == 1 ? "" : "s")}." +
+                        (plan.Problems.Count > 0 ? $" {plan.Problems.Count:N0} rows were skipped." : ""));
+            }
+            catch (Exception ex)
+            {
+                Ui.Error(Db.Friendly(ex) + "\r\n\r\nNothing was imported.");
+            }
+            finally
+            {
+                Cursor = Cursors.Default;
+            }
         }
 
         private void SafeLoad()

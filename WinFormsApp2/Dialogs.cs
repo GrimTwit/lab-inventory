@@ -62,6 +62,35 @@ namespace WinFormsApp2
             FocusedState = { BorderColor = Green }
         };
 
+        /// <summary>Shows what an import will do and any rows with problems. Returns true if the person clicks Import.</summary>
+        public static bool ConfirmImport(string summary, string details, int importable)
+        {
+            using var dialog = NewDialog("Import equipment", 680, 600);
+
+            var box = new TextBox
+            {
+                Left = 24, Top = 214, Width = 632, Height = 282, Multiline = true, ReadOnly = true,
+                ScrollBars = ScrollBars.Vertical, WordWrap = true, Font = new Font("Consolas", 9.5F),
+                BackColor = Color.FromArgb(248, 250, 252), BorderStyle = BorderStyle.FixedSingle,
+                Text = details.Length == 0 ? "No problems found." : details
+            };
+            var import = PrimaryButton($"Import {importable:N0} item{(importable == 1 ? "" : "s")}", 436, 512, 220);
+            import.Visible = importable > 0;
+            import.Click += (s, e) => dialog.DialogResult = DialogResult.OK;
+            var cancel = SecondaryButton(importable > 0 ? "Cancel" : "Close", importable > 0 ? 316 : 546, 512, 110);
+            cancel.Click += (s, e) => dialog.DialogResult = DialogResult.Cancel;
+
+            var body = Body(summary, 52, 154);
+            body.Width = 632;
+            body.Font = new Font("Segoe UI", 10.5F);
+            var heading = Heading("Import equipment", 16);
+            heading.Width = 632;
+
+            dialog.Controls.AddRange(new Control[] { heading, body, box, import, cancel });
+            dialog.CancelButton = cancel;
+            return dialog.ShowDialog() == DialogResult.OK;
+        }
+
         /// <summary>Asks an Admin for a new temporary password. Returns null if cancelled.</summary>
         public static string? PromptNewPassword(string username)
         {

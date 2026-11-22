@@ -106,6 +106,50 @@ namespace WinFormsApp2
             }
         }
 
+        /// <summary>Statements run inside one all-or-nothing transaction (see <see cref="RunInTransaction"/>).</summary>
+        public sealed class Tx
+        {
+            private readonly MySqlConnection _conn;
+            private readonly MySqlTransaction _tx;
+
+            internal Tx(MySqlConnection conn, MySqlTransaction tx)
+            {
+                _conn = conn;
+                _tx = tx;
+            }
+
+            public int Execute(string sql, params (string Name, object? Value)[] args)
+            {
+                using var cmd = Command(_conn, sql, args, _tx);
+                return cmd.ExecuteNonQuery();
+            }
+
+            /// <summary>Runs an INSERT and returns the new row's id.</summary>
+            public long Insert(string sql, params (string Name, object? Value)[] args)
+            {
+                using var cmd = Command(_conn, sql, args, _tx);
+                cmd.ExecuteNonQuery();
+                return cmd.LastInsertedId;
+            }
+        }
+
+        /// <summary>Runs the work as one unit: everything is saved, or nothing is.</summary>
+        public static void RunInTransaction(Action<Tx> work)
+        {
+            using var conn = Open();
+            using var tx = conn.BeginTransaction();
+            try
+            {
+                work(new Tx(conn, tx));
+                tx.Commit();
+            }
+            catch
+            {
+                tx.Rollback();
+                throw;
+            }
+        }
+
         /// <summary>Records who did what, for accountability.</summary>
         public static void Audit(string action, string entity, long? entityId, string details)
         {

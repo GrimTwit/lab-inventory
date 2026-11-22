@@ -47,6 +47,24 @@ Passwords use PBKDF2-SHA256 in the format `PBKDF2-SHA256$iterations$salt$hash`
 
 Open `WinFormsApp2.sln` in Visual Studio and press **F5**.
 
+## Importing equipment from a CSV file
+
+On the **Equipment** screen, click **Template** and save the Excel template (`.xlsx`). Excel itself stops bad entries
+in it: `purchase_date` accepts real dates only (1950 up to today), `status` and `condition` are drop-down lists,
+`category` and `location` offer what is already in the system, and `quantity` and `purchase_cost` accept numbers only.
+Fill it in, save, then click **Import file** and choose the `.xlsx` (a `.csv` file works too).
+A preview shows how many rows are ready and lists any problems before anything is saved.
+
+- Required columns: `asset_tag`, `name`, `category`. Optional: `location`, `status`, `condition`, `brand`, `model`,
+  `serial_no`, `quantity`, `purchase_date`, `purchase_cost`, `supplier`, `notes`.
+- Rows with problems (empty required values, unknown status, duplicate `asset_tag`, bad dates or numbers) are skipped
+  and listed; the good rows are saved together, or not at all if something goes wrong.
+- `purchase_date` must be a real date written as `yyyy-MM-dd` (for example `2024-06-15`) and not in the future.
+  Ambiguous dates such as `6/15/2024`, Excel date numbers, and dates with a time are refused, and the preview
+  explains how to fix them. The preview also explains problems with the file itself (an `.xlsx` saved instead of CSV,
+  missing or unknown columns, wrong text encoding).
+- Unknown categories and locations are created automatically.
+
 ## Roles
 
 - **Admin**: everything, including deleting records and viewing the audit log.

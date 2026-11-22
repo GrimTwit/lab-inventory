@@ -61,6 +61,8 @@ namespace WinFormsApp2
             this.btnUpdate = new Guna.UI2.WinForms.Guna2Button();
             this.btnDelete = new Guna.UI2.WinForms.Guna2Button();
             this.btnClear = new Guna.UI2.WinForms.Guna2Button();
+            this.btnImport = new Guna.UI2.WinForms.Guna2Button();
+            this.btnTemplate = new Guna.UI2.WinForms.Guna2Button();
             this.pnlSide.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEquipment)).BeginInit();
             this.pnlDetails.SuspendLayout();
@@ -660,6 +662,38 @@ namespace WinFormsApp2
             this.btnClear.TabIndex = 9;
             this.btnClear.Text = "Clear";
             //
+            // btnImport
+            //
+            this.btnImport.BorderColor = System.Drawing.Color.FromArgb(21, 128, 61);
+            this.btnImport.BorderRadius = 9;
+            this.btnImport.BorderThickness = 1;
+            this.btnImport.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnImport.FillColor = System.Drawing.Color.White;
+            this.btnImport.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
+            this.btnImport.ForeColor = System.Drawing.Color.FromArgb(21, 128, 61);
+            this.btnImport.HoverState.FillColor = System.Drawing.Color.White;
+            this.btnImport.Location = new System.Drawing.Point(895, 34);
+            this.btnImport.Name = "btnImport";
+            this.btnImport.Size = new System.Drawing.Size(118, 34);
+            this.btnImport.TabIndex = 10;
+            this.btnImport.Text = "Import file";
+            //
+            // btnTemplate
+            //
+            this.btnTemplate.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.btnTemplate.BorderRadius = 9;
+            this.btnTemplate.BorderThickness = 1;
+            this.btnTemplate.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnTemplate.FillColor = System.Drawing.Color.White;
+            this.btnTemplate.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnTemplate.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.btnTemplate.HoverState.FillColor = System.Drawing.Color.White;
+            this.btnTemplate.Location = new System.Drawing.Point(772, 34);
+            this.btnTemplate.Name = "btnTemplate";
+            this.btnTemplate.Size = new System.Drawing.Size(113, 34);
+            this.btnTemplate.TabIndex = 11;
+            this.btnTemplate.Text = "Template";
+            //
             // EquipmentForm
             //
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -676,6 +710,8 @@ namespace WinFormsApp2
             this.Controls.Add(this.dgvEquipment);
             this.Controls.Add(this.lblCount);
             this.Controls.Add(this.pnlDetails);
+            this.Controls.Add(this.btnImport);
+            this.Controls.Add(this.btnTemplate);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "EquipmentForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -732,5 +768,7 @@ namespace WinFormsApp2
         private Guna.UI2.WinForms.Guna2Button btnUpdate;
         private Guna.UI2.WinForms.Guna2Button btnDelete;
         private Guna.UI2.WinForms.Guna2Button btnClear;
+        private Guna.UI2.WinForms.Guna2Button btnImport;
+        private Guna.UI2.WinForms.Guna2Button btnTemplate;
     }
 }
