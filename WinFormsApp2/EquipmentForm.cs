@@ -31,8 +31,25 @@ namespace WinFormsApp2
             btnUpdate.Click += btnUpdate_Click;
             btnDelete.Click += btnDelete_Click;
             btnClear.Click += (s, e) => ClearForm();
+            btnLists.Click += (s, e) => ManageLists();
             btnImport.Click += (s, e) => ImportCsv();
             btnTemplate.Click += (s, e) => SaveTemplate();
+        }
+
+        // ---------- categories and locations ----------
+        private void ManageLists()
+        {
+            try
+            {
+                Dialogs.ManageLists();
+                // Names may have changed, so refresh the drop-downs and the table.
+                LoadLookups();
+                LoadGrid();
+            }
+            catch (Exception ex)
+            {
+                Ui.Error(Db.Friendly(ex));
+            }
         }
 
         // ---------- CSV import ----------

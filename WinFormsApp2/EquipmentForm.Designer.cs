@@ -63,6 +63,7 @@ namespace WinFormsApp2
             this.btnClear = new Guna.UI2.WinForms.Guna2Button();
             this.btnImport = new Guna.UI2.WinForms.Guna2Button();
             this.btnTemplate = new Guna.UI2.WinForms.Guna2Button();
+            this.btnLists = new Guna.UI2.WinForms.Guna2Button();
             this.pnlSide.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEquipment)).BeginInit();
             this.pnlDetails.SuspendLayout();
@@ -694,6 +695,22 @@ namespace WinFormsApp2
             this.btnTemplate.TabIndex = 11;
             this.btnTemplate.Text = "Template";
             //
+            // btnLists
+            //
+            this.btnLists.BorderColor = System.Drawing.Color.FromArgb(203, 213, 225);
+            this.btnLists.BorderRadius = 9;
+            this.btnLists.BorderThickness = 1;
+            this.btnLists.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLists.FillColor = System.Drawing.Color.White;
+            this.btnLists.Font = new System.Drawing.Font("Segoe UI", 10F);
+            this.btnLists.ForeColor = System.Drawing.Color.FromArgb(71, 85, 105);
+            this.btnLists.HoverState.FillColor = System.Drawing.Color.White;
+            this.btnLists.Location = new System.Drawing.Point(560, 34);
+            this.btnLists.Name = "btnLists";
+            this.btnLists.Size = new System.Drawing.Size(200, 34);
+            this.btnLists.TabIndex = 12;
+            this.btnLists.Text = "Categories / Locations";
+            //
             // EquipmentForm
             //
             this.AutoScaleDimensions = new System.Drawing.SizeF(96F, 96F);
@@ -712,6 +729,7 @@ namespace WinFormsApp2
             this.Controls.Add(this.pnlDetails);
             this.Controls.Add(this.btnImport);
             this.Controls.Add(this.btnTemplate);
+            this.Controls.Add(this.btnLists);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "EquipmentForm";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
@@ -770,5 +788,6 @@ namespace WinFormsApp2
         private Guna.UI2.WinForms.Guna2Button btnClear;
         private Guna.UI2.WinForms.Guna2Button btnImport;
         private Guna.UI2.WinForms.Guna2Button btnTemplate;
+        private Guna.UI2.WinForms.Guna2Button btnLists;
     }
 }

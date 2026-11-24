@@ -47,6 +47,17 @@ Passwords use PBKDF2-SHA256 in the format `PBKDF2-SHA256$iterations$salt$hash`
 
 Open `WinFormsApp2.sln` in Visual Studio and press **F5**.
 
+## Borrower IDs
+
+Each type of borrower has its own ID format, checked when saving: **Student** `SD-<school number>` (for example
+`SD-2025-0101`), **Teacher** `TCH-<number>` (for example `TCH-1001`), **Staff** `ADM-<number>` (for example `ADM-2001`).
+Picking a type on the Borrowers screen fills in the prefix.
+
+## Categories and locations
+
+On the **Equipment** screen, click **Categories / Locations** to add, rename and delete them. A category or location
+that equipment still uses can't be deleted (change those items first), and only an Admin can delete.
+
 ## Importing equipment from a CSV file
 
 On the **Equipment** screen, click **Template** and save the Excel template (`.xlsx`). Excel itself stops bad entries

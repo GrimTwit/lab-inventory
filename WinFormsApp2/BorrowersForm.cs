@@ -24,6 +24,7 @@ namespace WinFormsApp2
             btnUpdate.Click += btnUpdate_Click;
             btnDelete.Click += btnDelete_Click;
             btnClear.Click += (s, e) => ClearForm();
+            cboType.SelectedIndexChanged += (s, e) => ApplyIdHint();
         }
 
         private void SafeLoad()
@@ -91,12 +92,36 @@ namespace WinFormsApp2
             txtContact.Text = row["contact"].ToString();
         }
 
+        /// <summary>Shows the ID format for the chosen type, and fills in the prefix if the box is empty.</summary>
+        private void ApplyIdHint()
+        {
+            string type = cboType.Text;
+            string prefix = BorrowerIds.Prefix(type);
+            txtIdNumber.PlaceholderText = BorrowerIds.Example(type);
+            lblIdNumber.Text = type == "Student" ? "ID number (SD-school number)" : $"ID number ({prefix}number)";
+
+            string typed = txtIdNumber.Text.Trim();
+            if (typed.Length == 0 || BorrowerIds.AllPrefixes.Contains(typed, StringComparer.OrdinalIgnoreCase))
+            {
+                txtIdNumber.Text = prefix;
+                txtIdNumber.SelectionStart = txtIdNumber.Text.Length;
+            }
+        }
+
         private bool ReadForm(out string idNumber, out string fullName)
         {
-            idNumber = txtIdNumber.Text.Trim();
+            idNumber = BorrowerIds.Normalize(txtIdNumber.Text);
             fullName = txtFullName.Text.Trim();
-            if (idNumber.Length == 0) { Ui.Warn("Enter the ID number."); txtIdNumber.Focus(); return false; }
+            if (idNumber.Length == 0 || BorrowerIds.AllPrefixes.Contains(idNumber))
+            {
+                Ui.Warn($"Enter the ID number, for example {BorrowerIds.Example(cboType.Text)}.");
+                txtIdNumber.Focus();
+                return false;
+            }
+            string? idProblem = BorrowerIds.Problem(cboType.Text, idNumber);
+            if (idProblem != null) { Ui.Warn(idProblem, "ID number doesn't match the type"); txtIdNumber.Focus(); return false; }
             if (fullName.Length == 0) { Ui.Warn("Enter the full name."); txtFullName.Focus(); return false; }
+            txtIdNumber.Text = idNumber;
             return true;
         }
 
@@ -162,6 +187,7 @@ namespace WinFormsApp2
             txtIdNumber.Clear();
             txtFullName.Clear();
             cboType.SelectedIndex = 0;
+            ApplyIdHint();
             txtDepartment.Clear();
             txtContact.Clear();
             if (clearGridSelection) dgvBorrowers.ClearSelection();
