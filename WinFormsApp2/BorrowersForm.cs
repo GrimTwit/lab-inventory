@@ -25,6 +25,23 @@ namespace WinFormsApp2
             btnDelete.Click += btnDelete_Click;
             btnClear.Click += (s, e) => ClearForm();
             cboType.SelectedIndexChanged += (s, e) => ApplyIdHint();
+            // The table selects its first row by itself when the window first appears; start with nothing selected.
+            Shown += (s, e) => ResetSelection();
+        }
+
+        private void ResetSelection()
+        {
+            _loading = true;
+            try
+            {
+                dgvBorrowers.CurrentCell = null;
+                dgvBorrowers.ClearSelection();
+            }
+            finally
+            {
+                _loading = false;
+            }
+            ClearForm(clearGridSelection: false);
         }
 
         private void SafeLoad()

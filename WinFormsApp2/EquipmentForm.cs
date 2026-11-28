@@ -31,6 +31,8 @@ namespace WinFormsApp2
             btnUpdate.Click += btnUpdate_Click;
             btnDelete.Click += btnDelete_Click;
             btnClear.Click += (s, e) => ClearForm();
+            // The table selects its first row by itself when the window first appears; start with nothing selected.
+            Shown += (s, e) => ResetSelection();
             btnLists.Click += (s, e) => ManageLists();
             btnImport.Click += (s, e) => ImportCsv();
             btnTemplate.Click += (s, e) => SaveTemplate();
@@ -133,7 +135,8 @@ namespace WinFormsApp2
             summary.AppendLine($"File: {plan.FileName}");
             summary.AppendLine($"{plan.Rows.Count:N0} of {plan.TotalDataRows:N0} rows are ready to import.");
             if (plan.Problems.Count > 0)
-                summary.AppendLine($"{plan.Problems.Count:N0} rows will be skipped (listed below). Fix them in the file and import again.");
+                summary.AppendLine((plan.Problems.Count == 1 ? "1 row will be skipped" : $"{plan.Problems.Count:N0} rows will be skipped") +
+                                   " (listed below). Fix them in the file and import again.");
             if (plan.NewCategories.Count > 0) summary.AppendLine("New categories: " + string.Join(", ", plan.NewCategories));
             if (plan.NewLocations.Count > 0) summary.AppendLine("New locations: " + string.Join(", ", plan.NewLocations));
             foreach (string note in plan.FileNotes) summary.AppendLine("Note: " + note);
@@ -164,7 +167,7 @@ namespace WinFormsApp2
                 LoadLookups();
                 LoadGrid();
                 Ui.Info($"Imported {saved:N0} item{(saved == 1 ? "" : "s")}." +
-                        (plan.Problems.Count > 0 ? $" {plan.Problems.Count:N0} rows were skipped." : ""));
+                        (plan.Problems.Count > 0 ? (plan.Problems.Count == 1 ? " 1 row was skipped." : $" {plan.Problems.Count:N0} rows were skipped.") : ""));
             }
             catch (Exception ex)
             {
@@ -174,6 +177,21 @@ namespace WinFormsApp2
             {
                 Cursor = Cursors.Default;
             }
+        }
+
+        private void ResetSelection()
+        {
+            _loading = true;
+            try
+            {
+                dgvEquipment.CurrentCell = null;
+                dgvEquipment.ClearSelection();
+            }
+            finally
+            {
+                _loading = false;
+            }
+            ClearForm(clearGridSelection: false);
         }
 
         private void SafeLoad()

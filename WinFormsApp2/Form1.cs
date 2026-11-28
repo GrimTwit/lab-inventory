@@ -31,8 +31,9 @@ namespace WinFormsApp2
 
                 if (users.Rows.Count == 0 || !Security.Verify(password, users.Rows[0]["password_hash"].ToString()!))
                 {
-                    lblError.Text = "Wrong username or password.";
+                    // Clear the box first: clearing it runs the TextChanged handler, which empties the message.
                     txtPassword.Clear();
+                    lblError.Text = "Wrong username or password.";
                     txtPassword.Focus();
                     return;
                 }

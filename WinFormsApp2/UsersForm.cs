@@ -20,7 +20,21 @@ namespace WinFormsApp2
                 {
                     Ui.Warn("Only an Admin can open the Users screen.", "Not allowed");
                     Navigator.Show(new DashboardForm());
+                    return;
                 }
+
+                // The table selects its first row by itself when the window first appears; start with nothing selected.
+                _loading = true;
+                try
+                {
+                    dgvUsers.CurrentCell = null;
+                    dgvUsers.ClearSelection();
+                }
+                finally
+                {
+                    _loading = false;
+                }
+                ShowSelection();
             };
 
             SafeLoad();
