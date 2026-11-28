@@ -260,12 +260,17 @@ namespace WinFormsApp2
             }
         }
 
+        private string _selectedStatus = "";
+        private const string TransferredNote =
+            "This item was transferred to another institute, so its record is locked. Receive it back from Laboratories > Transfers first.";
+
         private void dgvEquipment_SelectionChanged(object? sender, EventArgs e)
         {
             if (_loading || dgvEquipment.SelectedRows.Count == 0) return;
             if (dgvEquipment.SelectedRows[0].Tag is not DataRow row) return;
 
             _selectedId = Convert.ToInt32(row["id"]);
+            _selectedStatus = row["status"].ToString() ?? "";
             txtTag.Text = row["asset_tag"].ToString();
             txtName.Text = row["name"].ToString();
             cboItemCategory.SelectedValue = Convert.ToInt32(row["category_id"]);
@@ -312,6 +317,7 @@ namespace WinFormsApp2
         private void btnUpdate_Click(object? sender, EventArgs e)
         {
             if (_selectedId is null) { Ui.Info("Select an item in the list first."); return; }
+            if (_selectedStatus == "Transferred") { Ui.Warn(TransferredNote, "Transferred"); return; }
             if (!ReadForm(out string tag, out string name)) return;
             try
             {
@@ -332,6 +338,7 @@ namespace WinFormsApp2
         {
             if (!Session.IsAdmin) { Ui.Warn("Only an Admin can delete equipment.", "Not allowed"); return; }
             if (_selectedId is null) { Ui.Info("Select an item in the list first."); return; }
+            if (_selectedStatus == "Transferred") { Ui.Warn(TransferredNote, "Transferred"); return; }
             if (!Ui.Confirm($"Delete \"{txtName.Text}\"? This cannot be undone.")) return;
             try
             {
@@ -348,6 +355,7 @@ namespace WinFormsApp2
         private void ClearForm(bool clearGridSelection = true)
         {
             _selectedId = null;
+            _selectedStatus = "";
             txtTag.Clear();
             txtName.Clear();
             if (cboItemCategory.Items.Count > 0) cboItemCategory.SelectedIndex = 0;

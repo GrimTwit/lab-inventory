@@ -15,7 +15,7 @@ namespace WinFormsApp2
             try
             {
                 Ui.Bind(cboEquipment, Db.Query(
-                    "SELECT id, CONCAT(asset_tag, '  -  ', name) AS name FROM equipment WHERE status <> 'Disposed' ORDER BY asset_tag"));
+                    "SELECT id, CONCAT(asset_tag, '  -  ', name) AS name FROM equipment WHERE status NOT IN ('Disposed', 'Transferred') ORDER BY asset_tag"));
                 ClearForm();
                 LoadGrid();
             }

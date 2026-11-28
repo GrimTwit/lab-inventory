@@ -53,6 +53,41 @@ Each type of borrower has its own ID format, checked when saving: **Student** `S
 `SD-2025-0101`), **Teacher** `TCH-<number>` (for example `TCH-1001`), **Staff** `ADM-<number>` (for example `ADM-2001`).
 Picking a type on the Borrowers screen fills in the prefix.
 
+## Laboratories
+
+The **Laboratories** tab sets up the laboratories (Laboratory 1 to 6 to start with; add, rename or delete more).
+Each laboratory has a tag prefix (for example `LAB1`) and holds its basic equipment: desktop, monitor, keyboard and mouse.
+**Add units...** creates any number of units of one type, each with its own tag such as `LAB1-PC-001`, `LAB1-MON-001`,
+`LAB1-KB-001`, `LAB1-MS-001`. Units are ordinary equipment records (location = the laboratory), so they can be
+borrowed and sent for maintenance like anything else. Only Admins can delete laboratories or units; a laboratory
+must be empty first, and units with loan or maintenance history should be set to Disposed instead.
+
+Two search boxes filter as you type: one above the laboratory list (name, tag prefix, description) and one above
+the unit list (tag, type, status, condition). Several words must all match, for example `mouse available`.
+
+### Moving units
+
+To move named items (for example `LAB2-MS-001`), pick the laboratory, leave the unit list with nothing selected and
+click **Move...**: choose the destination, then tick the units by tag. The quantity boxes (for example 2 monitors,
+2 keyboards, 1 mouse) are a shortcut that ticks the first units of a type, and you can then tick or untick any
+specific unit. You can also select units in the list itself and click **Move...** to move exactly those. The
+confirmation and the history name every unit that moved. Staff and Admins can both move units. Borrowed units can't be moved (return them first),
+and if any selected unit can't move, none do. The unit's location updates straight away, so both laboratories'
+counts change, and every move is recorded (who, when, from, to, why). **History** shows the moves of the selected
+unit, or of the whole laboratory when no unit is selected. A unit keeps its original tag after moving.
+
+### Transfers to another institute
+
+An Admin selects a laboratory and clicks **Transfer out...**, ticks the units by tag, and enters the institute, the
+date, an optional reference number and reason, and an optional supporting document (PDF, PNG or JPG). The units get the
+status **Transferred**, leave the laboratory counts and are locked on the Equipment screen, but their records stay.
+The document is stored in the database with the transfer. **Transfers...** lists every transfer (flagged "no document"
+when none was attached), opens its document, and lets an Admin **Receive back** units into any location. Borrowed units
+can't be transferred.
+
+Documents are limited by MySQL's `max_allowed_packet`. This project's XAMPP `my.ini` sets it to 16M (the default of 1M
+is too small for scans); the app accepts documents up to 8 MB or that limit, whichever is smaller.
+
 ## Categories and locations
 
 On the **Equipment** screen, click **Categories / Locations** to add, rename and delete them. A category or location

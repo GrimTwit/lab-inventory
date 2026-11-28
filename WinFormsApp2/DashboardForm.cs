@@ -25,7 +25,7 @@ namespace WinFormsApp2
         private void LoadStats()
         {
             var row = Db.Query(@"
-                SELECT COUNT(*) AS total,
+                SELECT IFNULL(SUM(status <> 'Transferred'), 0) AS total,
                        IFNULL(SUM(status = 'Available'), 0) AS available,
                        IFNULL(SUM(status = 'Borrowed'), 0) AS borrowed,
                        IFNULL(SUM(status IN ('Under Repair', 'Damaged')), 0) AS problem

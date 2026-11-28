@@ -44,29 +44,36 @@ namespace WinFormsApp2
                 Show(new Form1());
             };
 
-            // Admins get one extra menu item, placed under Reports and styled like the others.
-            if (Session.IsAdmin && reports.Parent is Control menu)
+            // Extra menu items under Reports, styled like the others: Laboratories (everyone) and Users (Admins only).
+            if (reports.Parent is Control menu)
             {
-                bool onUsers = self is UsersForm;
-                var users = new Guna2Button
-                {
-                    Text = "Users",
-                    BorderRadius = reports.BorderRadius,
-                    Cursor = Cursors.Hand,
-                    FillColor = onUsers ? Color.FromArgb(21, 128, 61) : Color.Transparent,
-                    Font = new Font("Segoe UI", 10.5F, onUsers ? FontStyle.Bold : FontStyle.Regular),
-                    ForeColor = Color.White,
-                    Size = reports.Size,
-                    Location = new Point(reports.Left, reports.Top + 49),
-                    TextAlign = HorizontalAlignment.Left,
-                    TextOffset = new Point(14, 0),
-                    HoverState = { FillColor = onUsers ? Color.FromArgb(22, 163, 74) : Color.FromArgb(21, 128, 61) }
-                };
-                users.Click += (s, e) => { if (self is not UsersForm) Show(new UsersForm()); };
-                menu.Controls.Add(users);
+                AddMenuItem(menu, reports, "Laboratories", self is LaboratoriesForm, 1, () => Show(new LaboratoriesForm()));
+                if (Session.IsAdmin)
+                    AddMenuItem(menu, reports, "Users", self is UsersForm, 2, () => Show(new UsersForm()));
             }
 
             if (reports.Parent is Control sidebar) StyleMenu(sidebar);
+        }
+
+        /// <summary>Adds one more button to the left menu, below the Reports button (row 1 is directly below it).</summary>
+        private static void AddMenuItem(Control menu, Guna2Button template, string text, bool selected, int row, Action open)
+        {
+            var item = new Guna2Button
+            {
+                Text = text,
+                BorderRadius = template.BorderRadius,
+                Cursor = Cursors.Hand,
+                FillColor = selected ? Color.FromArgb(21, 128, 61) : Color.Transparent,
+                Font = new Font("Segoe UI", 10.5F, selected ? FontStyle.Bold : FontStyle.Regular),
+                ForeColor = Color.White,
+                Size = template.Size,
+                Location = new Point(template.Left, template.Top + 49 * row),
+                TextAlign = HorizontalAlignment.Left,
+                TextOffset = new Point(14, 0),
+                HoverState = { FillColor = selected ? Color.FromArgb(22, 163, 74) : Color.FromArgb(21, 128, 61) }
+            };
+            item.Click += (s, e) => { if (!selected) open(); };
+            menu.Controls.Add(item);
         }
 
         private static readonly Color SidebarColor = Color.FromArgb(21, 92, 48);

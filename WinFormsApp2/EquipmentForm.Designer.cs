@@ -315,7 +315,7 @@ namespace WinFormsApp2
             this.cboStatus.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.cboStatus.ForeColor = System.Drawing.Color.FromArgb(30, 41, 59);
             this.cboStatus.ItemHeight = 30;
-            this.cboStatus.Items.AddRange(new object[] { "All status", "Available", "Borrowed", "Under repair", "Damaged", "Disposed" });
+            this.cboStatus.Items.AddRange(new object[] { "All status", "Available", "Borrowed", "Under repair", "Damaged", "Disposed", "Transferred" });
             this.cboStatus.Location = new System.Drawing.Point(650, 84);
             this.cboStatus.Name = "cboStatus";
             this.cboStatus.Size = new System.Drawing.Size(150, 36);

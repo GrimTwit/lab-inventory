@@ -108,3 +108,73 @@ CREATE INDEX idx_maint_next_due     ON maintenance_logs(next_due_date);
 -- Starting lookup lists (add more from the app or phpMyAdmin)
 INSERT INTO categories (name) VALUES ('Optics'), ('Measuring'), ('Prep'), ('Heating'), ('Glassware'), ('Sterilizing');
 INSERT INTO locations (name) VALUES ('Bio lab'), ('Chem lab'), ('Store A'), ('Cabinet B');
+
+-- Laboratories: each one is also a row in locations, so its equipment shows a Location
+CREATE TABLE laboratories (
+    id          INT AUTO_INCREMENT PRIMARY KEY,
+    location_id INT          NOT NULL UNIQUE,
+    tag_prefix  VARCHAR(10)  NOT NULL UNIQUE,      -- start of the asset tags of this lab's units, for example LAB1
+    description VARCHAR(255) NULL,
+    FOREIGN KEY (location_id) REFERENCES locations(id)
+);
+
+-- Basic equipment types of every laboratory
+INSERT INTO categories (name) VALUES ('Desktop'), ('Monitor'), ('Keyboard'), ('Mouse');
+
+-- Six starting laboratories
+INSERT INTO locations (name) VALUES ('Laboratory 1');
+INSERT INTO laboratories (location_id, tag_prefix) VALUES (LAST_INSERT_ID(), 'LAB1');
+INSERT INTO locations (name) VALUES ('Laboratory 2');
+INSERT INTO laboratories (location_id, tag_prefix) VALUES (LAST_INSERT_ID(), 'LAB2');
+INSERT INTO locations (name) VALUES ('Laboratory 3');
+INSERT INTO laboratories (location_id, tag_prefix) VALUES (LAST_INSERT_ID(), 'LAB3');
+INSERT INTO locations (name) VALUES ('Laboratory 4');
+INSERT INTO laboratories (location_id, tag_prefix) VALUES (LAST_INSERT_ID(), 'LAB4');
+INSERT INTO locations (name) VALUES ('Laboratory 5');
+INSERT INTO laboratories (location_id, tag_prefix) VALUES (LAST_INSERT_ID(), 'LAB5');
+INSERT INTO locations (name) VALUES ('Laboratory 6');
+INSERT INTO laboratories (location_id, tag_prefix) VALUES (LAST_INSERT_ID(), 'LAB6');
+
+-- Every move of a unit between locations (who, when, why)
+CREATE TABLE IF NOT EXISTS unit_moves (
+    id               INT AUTO_INCREMENT PRIMARY KEY,
+    equipment_id     INT NOT NULL,
+    from_location_id INT NULL,
+    to_location_id   INT NOT NULL,
+    moved_by         INT NOT NULL,
+    moved_at         DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    reason           VARCHAR(255) NULL,
+    FOREIGN KEY (equipment_id)     REFERENCES equipment(id) ON DELETE CASCADE,
+    FOREIGN KEY (from_location_id) REFERENCES locations(id),
+    FOREIGN KEY (to_location_id)   REFERENCES locations(id),
+    FOREIGN KEY (moved_by)         REFERENCES users(id)
+);
+
+-- Transfers of units to another institute (with the supporting document)
+ALTER TABLE equipment MODIFY status ENUM('Available','Borrowed','Under Repair','Damaged','Disposed','Transferred') NOT NULL DEFAULT 'Available';
+CREATE TABLE IF NOT EXISTS transfers (
+    id            INT AUTO_INCREMENT PRIMARY KEY,
+    institute     VARCHAR(120) NOT NULL,
+    transfer_date DATE         NOT NULL,
+    reference     VARCHAR(60)  NULL,
+    reason        VARCHAR(255) NULL,
+    transferred_by INT         NOT NULL,
+    created_at    DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    doc_name      VARCHAR(255) NULL,
+    doc_type      VARCHAR(100) NULL,
+    doc_data      MEDIUMBLOB   NULL,
+    FOREIGN KEY (transferred_by) REFERENCES users(id)
+);
+CREATE TABLE IF NOT EXISTS transfer_units (
+    id                 INT AUTO_INCREMENT PRIMARY KEY,
+    transfer_id        INT NOT NULL,
+    equipment_id       INT NOT NULL,
+    from_location_id   INT NULL,
+    returned_at        DATETIME NULL,
+    returned_to_location_id INT NULL,
+    FOREIGN KEY (transfer_id)  REFERENCES transfers(id),
+    FOREIGN KEY (equipment_id) REFERENCES equipment(id),
+    FOREIGN KEY (from_location_id) REFERENCES locations(id),
+    FOREIGN KEY (returned_to_location_id) REFERENCES locations(id)
+);
+-- Also set max_allowed_packet=16M in my.ini so documents up to a few MB can be saved
